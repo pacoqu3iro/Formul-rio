@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8"/>
+        <title> formulário  </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <style>
+      
+
+        </style>
+        <!--css interno-->
+    </head>
+    <body>
+        <!--<h2 style="color:blue">Formulário de contato</h2-->
+         <div class="caixa">
+            <div class="caixa">
+                <h2>Formulário de Contato</h2>
+                <form>
+                    <label for="nome">Nome</label>
+                    <input type="text" placeholder="Digite o seu nome:" name="nome"/>
+            
+                    <label for="telefone">Telefone</label>
+                    <input type="text" placeholder="Digite o seu telefone:" pattern="[0-9]{3}-[0-9]{3}">
+                    
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="Digite o seu email:" name="email"/>
+                    
+                    <label for="mensagem">Mensagem</label>
+                    <textarea name="mensagem" rows="4" placeholder="Digite a sua mensagem"></textarea>
+            
+                    <!-- Botão de envio -->
+                    <button id="play-sound" type="button">Enviar</button>
+                    <audio id="send-sound" src="somdobutton.mp3"></audio>
+            
+                    <!-- Música de fundo -->
+                    <audio id="background-audio" src="Fundomusic.mp3" loop autoplay></audio>
+                    <button id="toggle-sound" type="button">Pausar Música</button>
+                </form>
+            </div>
+            
+            <script>
+                // Música de fundo
+                const backgroundAudio = document.getElementById("background-audio");
+                const toggleButton = document.getElementById("toggle-sound");
+            
+                // Alterna entre tocar e pausar a música de fundo
+                toggleButton.addEventListener("click", function () {
+                    if (backgroundAudio.paused) {
+                        backgroundAudio.play();
+                        toggleButton.textContent = "Pausar Música";
+                    } else {
+                        backgroundAudio.pause();
+                        toggleButton.textContent = "Tocar Música";
+                    }
+                });
+            
+                // Som de envio
+                const sendButton = document.getElementById("play-sound");
+                const sendSound = document.getElementById("send-sound");
+            
+                sendButton.addEventListener("click", function () {
+                    sendSound.play(); // Reproduz o som de envio
+                    alert("Seu Formulário foi enviado para lugar nenhum, meus parabéns você apenas perdeu"); // Exibe uma mensagem de confirmação
+                });
+            </script>
+
+        </body>
+</html>
